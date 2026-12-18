@@ -5,11 +5,11 @@ import { generateMigrationFile } from "./commands/generateMigrateFile";
 
 const program = new Command();
 
-program.name("bemi").description("CLI to Bemi utilities").version("0.1.0");
+program.name("pgstack-typeorm").description("CLI to PgStack utilities").version("1.4.0");
 
 program
   .command("migration:create <path-to-destination-dir>")
-  .description("Create a new TypeORM migration file with Bemi DB triggers")
+  .description("Create a new TypeORM migration file with PgStack DB triggers")
   .action((pathToMigrationsDir: string) => {
     generateMigrationFile(pathToMigrationsDir);
   });

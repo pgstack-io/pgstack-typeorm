@@ -15,7 +15,7 @@ const wrapOriginalQuery = (typeORM: DataSource) => {
   if (wrappedOriginalQuery) return;
 
   if (!("postgres" in typeORM.driver)) {
-    throw new Error("Bemi currently supports only PostgreSQL databases");
+    throw new Error("PgStack currently supports only PostgreSQL databases");
   }
 
   const driver = typeORM.driver as PostgresDriver;
@@ -26,10 +26,10 @@ const wrapOriginalQuery = (typeORM: DataSource) => {
     const context = ASYNC_LOCAL_STORAGE.getStore();
 
     if (context && sql && writeOperationsRegex.test(sql)) {
-      const contextComment = `/*Bemi ${JSON.stringify(context)} Bemi*/`
+      const contextComment = `/*PgStack ${JSON.stringify(context)} PgStack*/`
       if (contextComment.length <= MAX_CONTEXT_SIZE) {
         sql = `${sql} ${contextComment}`;
-        if (process.env.BEMI_DEBUG) console.log(`>>[Bemi] ${sql}`);
+        if (process.env.PGSTACK_DEBUG) console.log(`>>[PgStack] ${sql}`);
       }
     }
     return originalQuery.call(this, sql, values, clbk);
@@ -53,9 +53,9 @@ export const setContext = (
   };
 };
 
-export const bemiContext = (context: any) => {
+export const pgStackContext = (context: any) => {
   ASYNC_LOCAL_STORAGE.enterWith(context);
 }
 
-export { bemiUpSQL, bemiDownSQL } from "./commands/migration-helpers";
+export { pgStackUpSQL, pgStackDownSQL } from "./commands/migration-helpers";
 export { Change } from "./entities/Change";
