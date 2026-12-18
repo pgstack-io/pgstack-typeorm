@@ -1,19 +1,19 @@
 {
   "name": "@bemi-db/typeorm",
-  "version": "1.3.0",
-  "description": "Automatic database change tracking for TypeORM.",
+  "version": "1.3.1",
+  "description": "DEPRECATED: Renamed to @pgstack-io/typeorm. Automatic database change tracking for TypeORM.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "bin": {
     "bemi": "./dist/cli.js"
   },
-  "repository": "git://github.com/BemiHQ/bemi-typeorm.git",
-  "author": "",
+  "repository": "https://github.com/pgstack-io/pgstack-typeorm.git",
+  "author": "Evgeny Li <evgeny@pgstack.io>",
   "license": "LGPL-3.0",
   "bugs": {
-    "url": "https://github.com/BemiHQ/bemi-typeorm/issues"
+    "url": "https://github.com/pgstack-io/pgstack-typeorm/issues"
   },
-  "homepage": "https://github.com/BemiHQ/bemi-typeorm#readme",
+  "homepage": "https://github.com/pgstack-io/pgstack-typeorm#readme",
   "dependencies": {
     "commander": "^11.1.0",
     "typeorm": "^0.3.17"

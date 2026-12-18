@@ -5,7 +5,7 @@ import { generateMigrationFile } from "./commands/generateMigrateFile";
 
 const program = new Command();
 
-program.name("bemi").description("CLI to Bemi utilities").version("0.1.0");
+program.name("bemi").description("CLI to Bemi utilities").version("1.3.1");
 
 program
   .command("migration:create <path-to-destination-dir>")
